@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Give — Calvary Baptist Church, Offa</title>
+<meta name="description" content="Give to Calvary Baptist Church, Offa securely. Choose a fund and pay by card, bank transfer or USSD.">
+<meta name="theme-color" content="#A8470A">
+<link rel="icon" href="church-logo.png">
+<style>
+  :root{--orange:#A8470A;--orange-deep:#7A3306;--orange-logo:#C8590A;--tint:#F8E6D3;--cream:#FBF7EE;--gold:#B8862B;--goldsoft:#F6DFA8;--ink:#1F1A17;--slate:#6B5F55;--border:#EADFCF;--error:#C62828;--green:#3F7A24}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+  header{background:linear-gradient(135deg,var(--orange-deep),var(--orange));color:#fff;padding:22px 20px 56px;text-align:center;border-radius:0 0 28px 28px}
+  header img{width:84px;height:84px;border-radius:50%;background:#fff;padding:3px;display:block;margin:0 auto 10px}
+  header h1{font-size:22px;margin:0;font-weight:700}
+  header p{margin:4px 0 0;color:var(--goldsoft);font-size:14px}
+  main{max-width:520px;margin:-38px auto 0;padding:0 16px 40px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:14px}
+  h2{font-size:16px;margin:0 0 12px;font-weight:700}
+  .step{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--orange);font-size:13px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
+  .funds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fund{position:relative}
+  .fund input{position:absolute;opacity:0;pointer-events:none}
+  .fund label{display:flex;align-items:center;min-height:52px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+  .fund input:checked+label{border-color:var(--orange);background:var(--tint);color:var(--orange-deep)}
+  .fund input:focus-visible+label{outline:3px solid var(--goldsoft);outline-offset:2px}
+  .amount-wrap{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:14px;padding:0 14px;background:#fff}
+  .amount-wrap:focus-within{border-color:var(--orange)}
+  .amount-wrap span{font-size:22px;font-weight:700;color:var(--slate);margin-right:6px}
+  .amount-wrap input{border:0;outline:0;font-size:24px;font-weight:700;width:100%;padding:12px 0;background:transparent;color:var(--ink)}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .quick button{border:1px solid var(--border);background:var(--cream);color:var(--ink);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+  .quick button:active{background:var(--tint)}
+  label.field{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+  input.text{width:100%;font-size:16px;padding:13px 14px;border:1.5px solid var(--border);border-radius:14px;background:#fff;color:var(--ink);outline:0}
+  input.text:focus{border-color:var(--orange)}
+  .methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .methods label{font-size:14px;text-align:center;justify-content:center;min-height:48px}
+  .err{color:var(--error);font-size:13px;margin:6px 0 0;min-height:0}
+  .err:empty{display:none}
+  .notice{background:#FBEFD7;border:1px solid #F0D9A8;border-radius:16px;padding:14px 16px;font-size:14px;color:#5C3D07}
+  .notice strong{color:#4A3105}
+  button.give{width:100%;border:0;border-radius:16px;background:var(--orange);color:#fff;font-size:18px;font-weight:700;padding:16px;cursor:pointer;margin-top:4px}
+  button.give:disabled{opacity:.7;cursor:wait}
+  .secure{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--slate);font-size:13px;margin-top:10px;text-align:center}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  footer{text-align:center;color:var(--slate);font-size:13px;padding:0 20px 30px}
+  footer a{color:var(--orange)}
+  .app{display:block;text-align:center;font-size:14px;color:var(--slate)}
+  @media (min-width:420px){.funds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <img src="church-logo.png" alt="Calvary Baptist Church, Offa logo" width="84" height="84">
+  <h1>Give to Calvary Baptist Church</h1>
+  <p>Offa, Kwara State &middot; Secure online giving</p>
+</header>
+
+<main>
+<form id="giveForm" novalidate>
+  <div class="card">
+    <h2><span class="step">1</span>What are you giving for?</h2>
+    <div class="funds" id="funds" role="radiogroup" aria-describedby="fundErr"></div>
+    <p class="err" id="fundErr" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>How much?</h2>
+    <label class="field" for="amount" style="margin-top:0">Amount in Naira</label>
+    <div class="amount-wrap">
+      <span aria-hidden="true">&#8358;</span>
+      <input id="amount" name="amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="amountErr">
+    </div>
+    <div class="quick" aria-label="Quick amounts">
+      <button type="button" data-amt="1000">&#8358;1,000</button>
+      <button type="button" data-amt="2000">&#8358;2,000</button>
+      <button type="button" data-amt="5000">&#8358;5,000</button>
+      <button type="button" data-amt="10000">&#8358;10,000</button>
+      <button type="button" data-amt="20000">&#8358;20,000</button>
+    </div>
+    <p class="err" id="amountErr" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>Your details</h2>
+    <label class="field" for="name" style="margin-top:0">Full name</label>
+    <input class="text" id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="nameErr">
+    <p class="err" id="nameErr" aria-live="polite"></p>
+    <label class="field" for="email">Email (for your receipt)</label>
+    <input class="text" id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="emailErr">
+    <p class="err" id="emailErr" aria-live="polite"></p>
+    <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">4</span>How do you want to pay?</h2>
+    <div class="methods" role="radiogroup" aria-describedby="methodErr">
+      <div class="fund"><input type="radio" name="channel" id="m_card" value="card" checked><label for="m_card">Card</label></div>
+      <div class="fund"><input type="radio" name="channel" id="m_bank" value="bank_transfer"><label for="m_bank">Bank transfer</label></div>
+      <div class="fund"><input type="radio" name="channel" id="m_ussd" value="ussd"><label for="m_ussd">USSD</label></div>
+    </div>
+    <p class="err" id="methodErr" aria-live="polite"></p>
+  </div>
+
+  <div class="notice card">
+    <strong>Please note:</strong> Calvary Baptist Church, Offa only receives gifts through this page, the CBC Church Growth app, or the church's official account. <strong>Never pay church money into anyone's personal account.</strong>
+  </div>
+
+  <button class="give" id="giveBtn" type="submit">Continue to secure payment</button>
+  <p class="err" id="formErr" aria-live="polite" style="text-align:center"></p>
+  <p class="secure"><span aria-hidden="true">&#128274;</span> Payments are processed securely by Paystack. The church never sees your card details.</p>
+</form>
+</main>
+
+<footer>
+  <p class="app">Church member? Give, read sermons and more in the <strong>CBC Church Growth</strong> app.</p>
+  <p>&copy; Calvary Baptist Church, Offa &middot; <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://nreghubdeqcrufsndsob.supabase.co/functions/v1/give-web';
+  var FUNDS = [
+    ['cat_tithe', 'Monthly Tithe'], ['cat_offering', 'Sunday Offering'], ['cat_building', 'Building Fund'],
+    ['cat_thanksgiving', 'Thanksgiving'], ['cat_missions', 'Mission'], ['cat_welfare', 'Welfare'],
+    ['cat_youth', 'Youth'], ['cat_children', 'Children Department'], ['cat_calvary_foundation', 'Calvary Foundation'],
+    ['cat_mmu', "Men's Missionary Union"], ['cat_wmu', "Women's Missionary Union"], ['cat_choir', 'Choir']
+  ];
+  var MIN = 100, MAX = 5000000;
+  var box = document.getElementById('funds');
+  var pre = new URLSearchParams(location.search).get('fund');
+  FUNDS.forEach(function (f) {
+    var d = document.createElement('div'); d.className = 'fund';
+    var i = document.createElement('input'); i.type = 'radio'; i.name = 'fund'; i.id = f[0]; i.value = f[0];
+    if (pre === f[0]) i.checked = true;
+    var l = document.createElement('label'); l.htmlFor = f[0]; l.textContent = f[1];
+    d.appendChild(i); d.appendChild(l); box.appendChild(d);
+  });
+
+  var amount = document.getElementById('amount');
+  function digits(v) { return String(v).replace(/[^0-9]/g, ''); }
+  function fmt(v) { var n = digits(v); return n ? Number(n).toLocaleString('en-NG') : ''; }
+  amount.addEventListener('input', function () { amount.value = fmt(amount.value); clear('amountErr'); });
+  document.querySelectorAll('.quick button').forEach(function (b) {
+    b.addEventListener('click', function () { amount.value = fmt(b.dataset.amt); clear('amountErr'); });
+  });
+
+  function show(id, msg) { document.getElementById(id).textContent = msg; }
+  function clear(id) { document.getElementById(id).textContent = ''; }
+  document.getElementById('name').addEventListener('input', function () { clear('nameErr'); });
+  document.getElementById('email').addEventListener('input', function () { clear('emailErr'); });
+  box.addEventListener('change', function () { clear('fundErr'); });
+
+  var form = document.getElementById('giveForm');
+  var btn = document.getElementById('giveBtn');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clear('formErr');
+    var fund = form.querySelector('input[name=fund]:checked');
+    var channel = form.querySelector('input[name=channel]:checked');
+    var amt = Number(digits(amount.value));
+    var name = document.getElementById('name').value.trim().replace(/\s+/g, ' ');
+    var email = document.getElementById('email').value.trim();
+    var ok = true, first = null;
+    function bad(id, msg, el) { show(id, msg); ok = false; if (!first) first = el; }
+    if (!fund) bad('fundErr', 'Please choose what you are giving for.', box);
+    if (!amt || amt < MIN || amt > MAX) bad('amountErr', 'Please enter an amount between \u20A6100 and \u20A65,000,000.', amount);
+    if (name.length < 2) bad('nameErr', 'Please enter your full name.', document.getElementById('name'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad('emailErr', 'Please enter a valid email so we can send your receipt.', document.getElementById('email'));
+    if (!channel) bad('methodErr', 'Please choose how you want to pay.', document.getElementById('m_card'));
+    if (!ok) { if (first && first.focus) first.focus(); if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center' }); return; }
+
+    btn.disabled = true; btn.textContent = 'Opening secure payment\u2026';
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        categoryId: fund.value, amount: amt, name: name, email: email,
+        channel: channel.value, website: document.getElementById('website').value
+      })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d.authorizationUrl && /^https:\/\/([a-z0-9-]+\.)*paystack\.(com|co)\//.test(res.d.authorizationUrl)) {
+          location.href = res.d.authorizationUrl;
+        } else {
+          throw new Error((res.d && res.d.error) || 'We could not start the payment. Please try again.');
+        }
+      })
+      .catch(function (err) {
+        show('formErr', err && err.message && err.message !== 'Failed to fetch' ? err.message : 'No internet connection. Please check your network and try again.');
+        btn.disabled = false; btn.textContent = 'Continue to secure payment';
+      });
+  });
+})();
+</script>
+</body>
+</html>
